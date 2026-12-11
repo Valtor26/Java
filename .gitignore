@@ -1,20 +1,58 @@
+
 # Java compiled files
 *.class
 
-# Maven build output
-/target/
-**/target/
+# Maven
+target/
+.mvn/wrapper/maven-wrapper.jar
 
-# IDE and editor files
-.idea/
-.vscode/
-*.iml
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+local.properties
+
+# IDE - Eclipse / STS
 .classpath
 .project
 .settings/
+.metadata/
+.sts4-cache/
+.springBeans
+.apt_generated/
+.factorypath
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# VS Code
+.vscode/
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# Build output
 bin/
 out/
 
 # OS-generated files
 .DS_Store
 Thumbs.db
+
+# Logs
+*.log
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+
+/Servers
