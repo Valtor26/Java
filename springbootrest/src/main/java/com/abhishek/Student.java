@@ -1,6 +1,14 @@
 package com.abhishek;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "student")
 public class Student {
+	
+	@Id
 	private int usn;
 	private String name;
 	private double cgpa;
