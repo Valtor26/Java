@@ -1,0 +1,16 @@
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           https://www.springframework.org/schema/beans/spring-beans.xsd">
+	
+	<bean id="student" class="com.abhishek.StudentSpring.Student">
+		<!-- <property name="abhi" ref="abhi1"/> -->
+		<constructor-arg ref="abhi1"/>
+	</bean>
+	
+	<bean id="abhi1" class="com.abhishek.StudentSpring.Abhi">
+		<property name="usn" value="26"/>
+	</bean>
+</beans>

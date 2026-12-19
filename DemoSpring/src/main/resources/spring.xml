@@ -1,0 +1,15 @@
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="dev" class="com.abhishek.DemoSpring.Dev">
+    	<!-- <property name="age" value="22"/> setter injection-->
+    	<!-- <constructor-arg value="26"/>  constructor injection-->
+    	<property name="laptop" ref="lap"/>
+    </bean>
+	
+	<bean id="lap" class="com.abhishek.DemoSpring.Laptop"></bean>
+</beans>
