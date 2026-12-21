@@ -1,7 +1,7 @@
 package com.abhishek.StudentSpring;
 
 public class Student {
-	Abhi abhi;
+	private Abhi abhi;
 	
 	
 	public Student(Abhi abhi) {

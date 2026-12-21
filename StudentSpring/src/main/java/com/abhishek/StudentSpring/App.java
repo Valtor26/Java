@@ -9,6 +9,10 @@ public class App {
     
     Student s1 = (Student) context.getBean("student");
     
+    Abhi a = (Abhi) context.getBean("abhi1");
+    
+    System.out.println(a.getUsn());
+    
     s1.isPresent();
   }
 }

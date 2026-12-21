@@ -11,6 +11,7 @@
 	</bean>
 	
 	<bean id="abhi1" class="com.abhishek.StudentSpring.Abhi">
-		<property name="usn" value="26"/>
+		<!-- <property name="usn" value="26"/> -->
+		<constructor-arg value="26"/>
 	</bean>
 </beans>

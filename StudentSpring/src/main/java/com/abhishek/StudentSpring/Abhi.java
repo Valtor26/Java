@@ -6,7 +6,11 @@ public class Abhi {
 		return usn;
 	}
 
-	public void setUsn(int usn) {
+//	public void setUsn(int usn) {
+//		this.usn = usn;
+//	}
+	
+	public Abhi(int usn) {
 		this.usn = usn;
 	}
 
@@ -15,7 +19,6 @@ public class Abhi {
 	}
 	
 	public void build() {
-		System.out.println(usn);
 		System.out.println("building");
 	}
 }
