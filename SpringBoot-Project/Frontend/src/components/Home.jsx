@@ -148,7 +148,7 @@ const Home = ({ selectedCategory }) => {
                         className="card-text"
                         style={{ fontWeight: "600", margin: "5px 0" }}
                       >
-                        {"$" + price}
+                        {"₹" + price}
                       </h5>
                       <button
                         className="btn btn-primary"
