@@ -29,4 +29,34 @@ public class ProductService {
 		product.setImageData(imageFile.getBytes());
 		return repo.save(product);
 	}
+
+	public Product updateProduct(Integer id, Product product, MultipartFile imageFile) throws IOException {
+
+	    Product existingProduct = repo.findById(id).orElse(null);
+
+	    if (existingProduct == null) {
+	        return null;
+	    }
+
+	    existingProduct.setName(product.getName());
+	    existingProduct.setBrand(product.getBrand());
+	    existingProduct.setDesc(product.getDesc());
+	    existingProduct.setPrice(product.getPrice());
+	    existingProduct.setCategory(product.getCategory());
+	    existingProduct.setStockQuantity(product.getStockQuantity());
+	    existingProduct.setReleaseDate(product.getReleaseDate());
+	    existingProduct.setAvailable(product.getAvailable());
+
+	    if (imageFile != null && !imageFile.isEmpty()) {
+	        existingProduct.setImageName(imageFile.getOriginalFilename());
+	        existingProduct.setImageType(imageFile.getContentType());
+	        existingProduct.setImageData(imageFile.getBytes());
+	    }
+
+	    return repo.save(existingProduct);
+	}
+
+	public void deleteProduct(Integer id) {
+		repo.deleteById(id);
+	}
 }

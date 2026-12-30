@@ -1,4 +1,3 @@
-
 /* Navbar Styles */
 
 .light-theme{
@@ -368,8 +367,9 @@ padding-top: 100px;
 }
 .update-button{
   display: flex;
-  width: 10rem;
-  justify-content: space-around;
+  width: auto;
+  gap: 12px;
+  margin-top: 8px;
 }
  
 .product-price span {

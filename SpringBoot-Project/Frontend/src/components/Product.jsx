@@ -3,16 +3,19 @@ import { useContext, useEffect } from "react";
 import { useState } from "react";
 import AppContext from "../Context/Context";
 import axios from "../axios";
-// import UpdateProduct from "./UpdateProduct";
+
 const Product = () => {
   const { id } = useParams();
-  const { data, addToCart, removeFromCart, cart, refreshData } =
+  const { addToCart, removeFromCart, refreshData } =
     useContext(AppContext);
   const [product, setProduct] = useState(null);
   const [imageUrl, setImageUrl] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
+    let objectUrl;
+
     const fetchProduct = async () => {
       try {
         const response = await axios.get(
@@ -20,7 +23,7 @@ const Product = () => {
         );
         setProduct(response.data);
         if (response.data.imageName) {
-          fetchImage();
+          await fetchImage();
         }
       } catch (error) {
         console.error("Error fetching product:", error);
@@ -28,26 +31,42 @@ const Product = () => {
     };
 
     const fetchImage = async () => {
-      const response = await axios.get(
-        `http://localhost:8080/api/product/${id}/image`,
-        { responseType: "blob" }
-      );
-      setImageUrl(URL.createObjectURL(response.data));
+      try {
+        const response = await axios.get(
+          `http://localhost:8080/api/product/${id}/image`,
+          { responseType: "blob" }
+        );
+        objectUrl = URL.createObjectURL(response.data);
+        setImageUrl(objectUrl);
+      } catch (error) {
+        console.error("Error fetching product image:", error);
+      }
     };
 
     fetchProduct();
+
+    return () => {
+      if (objectUrl) {
+        URL.revokeObjectURL(objectUrl);
+      }
+    };
   }, [id]);
 
   const deleteProduct = async () => {
+    if (!window.confirm(`Delete "${product.name}"?`)) return;
+
+    setIsDeleting(true);
     try {
       await axios.delete(`http://localhost:8080/api/product/${id}`);
-      removeFromCart(id);
-      console.log("Product deleted successfully");
-      alert("Product deleted successfully");
+      removeFromCart(Number(id));
       refreshData();
+      alert("Product deleted successfully");
       navigate("/");
     } catch (error) {
       console.error("Error deleting product:", error);
+      alert("Error deleting product");
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -59,6 +78,7 @@ const Product = () => {
     addToCart(product);
     alert("Product added to cart");
   };
+
   if (!product) {
     return (
       <h2 className="text-center" style={{ padding: "10rem" }}>
@@ -66,13 +86,14 @@ const Product = () => {
       </h2>
     );
   }
+
   return (
     <>
       <div className="containers">
         <img
           className="left-column-img"
           src={imageUrl}
-          alt={product.imageName}
+          alt={product.imageName || product.name}
         />
 
         <div className="right-column">
@@ -95,33 +116,35 @@ const Product = () => {
               {product.available ? "Add to cart" : "Out of Stock"}
             </button>
             <h6>
-              Stock Available :{" "}
+              Stock Available:{" "}
               <i style={{ color: "green", fontWeight: "bold" }}>
                 {product.stockQuantity}
               </i>
             </h6>
-            <p className="release-date">
+            <div className="release-date">
               <h6>Product listed on:</h6>
-              <i> {new Date(product.releaseDate).toLocaleDateString()}</i>
-            </p>
+              <i>{new Date(product.releaseDate).toLocaleDateString()}</i>
+            </div>
+
+            <div className="update-button">
+              <button
+                className="btn btn-primary"
+                type="button"
+                onClick={handleEditClick}
+              >
+                Update
+              </button>
+
+              <button
+                className="btn btn-danger"
+                type="button"
+                onClick={deleteProduct}
+                disabled={isDeleting}
+              >
+                {isDeleting ? "Deleting..." : "Delete"}
+              </button>
+            </div>
           </div>
-          {/* <div className="update-button ">
-            <button
-              className="btn btn-primary"
-              type="button"
-              onClick={handleEditClick}
-            >
-              Update
-            </button>
-        
-            <button
-              className="btn btn-primary"
-              type="button"
-              onClick={deleteProduct}
-            >
-              Delete
-            </button>
-          </div> */}
         </div>
       </div>
     </>
