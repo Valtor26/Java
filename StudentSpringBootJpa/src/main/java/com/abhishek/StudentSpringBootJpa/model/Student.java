@@ -4,6 +4,8 @@ import org.springframework.stereotype.Component;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 @Component
 @Entity
@@ -35,4 +37,8 @@ public class Student {
 	public String toString() {
 		return "Student [usn=" + usn + ", name=" + name + ", email=" + email + "]";
 	}
+	
+	@ManyToOne
+	@JoinColumn(name = "dept_id")
+	private Department department;
 }
