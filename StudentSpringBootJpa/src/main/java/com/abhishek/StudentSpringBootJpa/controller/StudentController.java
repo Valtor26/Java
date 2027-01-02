@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.abhishek.StudentSpringBootJpa.model.Student;
+import com.abhishek.StudentSpringBootJpa.service.StudService;
 import com.abhishek.StudentSpringBootJpa.service.StudentService;
 
 import java.util.*;
@@ -21,6 +22,9 @@ public class StudentController {
 	
 	@Autowired
 	StudentService service;
+	
+	@Autowired
+	StudService serv;
 	
 	@GetMapping("/students")
 	public List<Student> getStudents(){
@@ -32,9 +36,14 @@ public class StudentController {
 		return service.getStudentById(usn);
 	}
 	
+//	@PostMapping("/students")
+//	public void addStudent(@RequestBody Student stud) {
+//		service.addStudent(stud);
+//	}
+	
 	@PostMapping("/students")
-	public void addStudent(@RequestBody Student stud) {
-		service.addStudent(stud);
+	public Student saveStudent() {
+		return serv.saveStudent();
 	}
 	
 	@PutMapping("/students")
